@@ -23,6 +23,8 @@ module.exports = {
         }),
     ],
     resolve: {
+        // excalibur 1.x only exposes ESM builds via its exports map
+        conditionNames: ['import', 'module', 'browser', 'development|production', 'default'],
         extensions: ['.ts', '.js']
     },
     output: {

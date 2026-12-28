@@ -1,4 +1,4 @@
-import {Actor, Animation, CollisionGroupManager, Engine, Shape, Vector, CollisionType, vec} from 'excalibur';
+import {Actor, Animation, CollisionGroupManager, Engine, Colliders, Vector, CollisionType, vec} from 'excalibur';
 import { botRedSpriteSheet, npcSprite } from './resources';
 
 export class NPC extends Actor {
@@ -10,7 +10,7 @@ export class NPC extends Actor {
             pos: vec(x, y),
             collisionType: CollisionType.Active,
             collisionGroup: CollisionGroupManager.groupByName("player"),
-            collider: Shape.Box(32, 50, Vector.Half, vec(0, 3))
+            collider: Colliders.Box(32, 50, Vector.Half, vec(0, 3))
         });
     }
 

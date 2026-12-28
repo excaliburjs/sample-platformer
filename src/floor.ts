@@ -4,7 +4,7 @@ import {
     CollisionGroupManager, 
     CollisionType, 
     GraphicsGroup, 
-    Shape, 
+    Colliders, 
     vec, 
     Vector 
 } from 'excalibur';
@@ -16,7 +16,7 @@ export class Floor extends Actor {
             pos: vec(x, y),
             scale: vec(2, 2),
             anchor: Vector.Zero,
-            collider: Shape.Box(20 * cols, 15 * rows, Vector.Zero),
+            collider: Colliders.Box(20 * cols, 15 * rows, Vector.Zero),
             collisionType: CollisionType.Fixed,
             collisionGroup: CollisionGroupManager.groupByName("floor"),
         });

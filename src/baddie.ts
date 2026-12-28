@@ -4,7 +4,7 @@ import {
     Actor,
     CollisionGroupManager,
     CollisionType,
-    Shape,
+    Colliders,
     vec, 
     Vector,
     Engine,
@@ -20,7 +20,7 @@ export class Baddie extends Actor {
             pos: vec(x, y),
             collisionGroup: CollisionGroupManager.groupByName("enemy"),
             collisionType: CollisionType.Active,
-            collider: Shape.Box(32, 50, Vector.Half, vec(0, -1)) 
+            collider: Colliders.Box(32, 50, Vector.Half, vec(0, -1)) 
         });
     }
 
@@ -60,7 +60,7 @@ export class Baddie extends Actor {
 
     onPostCollision(evt: PostCollisionEvent) {
         if (evt.other.owner instanceof Bot && evt.side === Side.Top) {
-            Resources.gotEm.play(.1);
+            Resources.gotEm.play({ volume: .1 });
             // Clear patrolling
             this.actions.clearActions();
             // Remove ability to collide

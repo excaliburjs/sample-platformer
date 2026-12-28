@@ -2,7 +2,7 @@ import {
     Actor,
     CollisionGroupManager, 
     CollisionType,
-    Shape, 
+    Colliders, 
     vec,
     Vector,
     Engine,
@@ -25,7 +25,7 @@ export class Bot extends Actor {
             pos: vec(x, y),
             collisionType: CollisionType.Active,
             collisionGroup: CollisionGroupManager.groupByName("player"),
-            collider: Shape.Box(32, 50, Vector.Half, vec(0, 3))
+            collider: Colliders.Box(32, 50, Vector.Half, vec(0, 3))
         });
     }
 
@@ -64,7 +64,7 @@ export class Bot extends Actor {
 
     onPostCollision(evt: PostCollisionEvent) {
         // Bot has collided with it's Top of another collider
-        console.log(evt.other.owner.name);
+        console.log(evt.other.owner?.name);
         if (evt.side === Side.Bottom) {
             this.onGround = true;
         }
@@ -81,7 +81,7 @@ export class Bot extends Actor {
             }
             this.hurt = true;
             this.hurtTime = 1000;
-            Resources.hit.play(.1);
+            Resources.hit.play({ volume: .1 });
         }
     }
 
@@ -110,7 +110,7 @@ export class Bot extends Actor {
         if(engine.input.keyboard.isHeld(Keys.Up) && this.onGround) {
             this.vel.y = -400;
             this.onGround = false;
-            Resources.jump.play(.1);
+            Resources.jump.play({ volume: .1 });
         }
 
         // Change animation based on velocity
