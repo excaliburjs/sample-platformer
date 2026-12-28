@@ -1,5 +1,5 @@
-/*! excalibur - 0.32.0 - 2025-12-23
+/*! excalibur - 1.0.1 - 2026-11-13
 https://github.com/excaliburjs/Excalibur
-Copyright (c) 2025 Excalibur.js <https://github.com/excaliburjs/Excalibur/graphs/contributors>
+Copyright (c) 2026 Excalibur.js <https://github.com/excaliburjs/Excalibur/graphs/contributors>
 Licensed BSD-2-Clause
 @preserve */
