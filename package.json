@@ -19,7 +19,7 @@
     "@excaliburjs/testing": "0.26.0",
     "copy-webpack-plugin": "14.0.0",
     "puppeteer": "^26.3.0",
-    "ts-loader": "10.0.1",
+    "ts-loader": "10.0.2",
     "typescript": "7.1.2",
     "webpack": "5.114.5",
     "webpack-cli": "8.0.0",
